@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check your Email</title>
+<script>
+    let seconds = "{{ timeout|default:120 }}";
+    let username = "{{ username }}";
+    function startTimer() {
+        let timer = setInterval(function() {
+            let minutes = Math.floor(seconds / 60);
+            let sec = seconds % 60;
+            document.getElementById("timer").innerHTML =
+                minutes + "m " + sec + "s ";
+
+            if (seconds <= 0) {
+                clearInterval(timer);
+                alert(`${username} Your activation link expired! You can signup again.`);
+                window.location.href = "{% url 'signup' %}";
+            }
+            seconds--;
+        }, 1000);
+    }
+</script>
+
+</head>
+<body onload="startTimer()">
+
+{% if already %}
+    <h2>⚠️ Account already pending!</h2>
+    <p>
+        You already signed up with <strong>{{ email }}</strong>.<br>
+        Please check your email and activate your account.
+    </p>
+{% else %}
+    <h2>✅ Almost there!</h2>
+    <p>
+        We sent an activation link to <strong>{{ email }}</strong>.<br>
+        Please activate within <strong>1 minutes</strong>.
+    </p>
+{% endif %}
+
+<p id="timer" style="font-weight:bold; color:red;"></p>
+</body>
+</html>
